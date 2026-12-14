@@ -1,2 +1,69 @@
 # tokenbar
-Claude Code plugin: the status line bar with context fill, tokens and the 5-hour window, around your own status line text.
+
+A Claude Code plugin that shows, in the status line under the prompt, how full
+the context window is and how much of the 5-hour rate-limit window is used:
+
+```
+▓▓▓▓░░░░░░ 42% · 84k tok · 5h 23% ↻ 2h14m
+```
+
+- `▓▓▓▓░░░░░░ 42%`: the context window's fill, ten cells, the filled ones
+  orange, the rest dim.
+- `84k tok`: the input tokens the last response was answered over (`999`,
+  `84k`, `1.5M`).
+- `5h 23% ↻ 2h14m`: the share of the 5-hour window used, and the time until it
+  resets.
+
+A value Claude Code does not have yet is left out: before the first response
+the row is empty, and off a subscription there is no `5h` part.
+
+tokenbar redraws after each turn, each time the 5-hour window moves a whole
+point, and once a minute, so the reset countdown moves while the session is
+idle.
+
+## With your own status line
+
+tokenbar keeps the `statusLine` command of your settings. Its output comes
+after the bar, joined with ` · `:
+
+```
+▓▓▓▓░░░░░░ 42% · 84k tok · 5h 23% ↻ 2h14m · main ✓
+```
+
+With no command, or one that prints nothing, the bar stands alone. Claude Code
+draws the row as it draws your command's output: dim, your colors kept, each
+line cut at the edge of the terminal.
+
+## Install
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin install tokenbar --marketplace LittlePlanetoid/tokenbar
+```
+
+Answer `y` to add the marketplace, then pick a scope (user is first).
+
+From a shell:
+
+```
+claude plugin install tokenbar --marketplace LittlePlanetoid/tokenbar
+```
+
+## Limits
+
+- Terminal only: Claude Code draws the status line there alone.
+- Where managed settings name the status line command, Claude Code draws that
+  output above tokenbar's row.
+
+## Develop
+
+```
+claude --plugin-dir .        # run it from this folder
+claude plugin validate .
+claude plugin test .
+```
+
+## License
+
+MIT
