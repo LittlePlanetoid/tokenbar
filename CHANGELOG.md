@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### 📚 Documentation
+
+- The README installs tokenbar by adding this repository as a marketplace
+  from its GitHub URL, then `install tokenbar@tokenbar`, at the prompt and
+  from a shell (#5)
+
 ## [0.1.0] - 2026-12-14
 
 ### 🚀 Features
