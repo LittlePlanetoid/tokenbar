@@ -36,18 +36,21 @@ line cut at the edge of the terminal.
 
 ## Install
 
-At the prompt of a Claude Code terminal session:
+tokenbar is not in the official plugin directory, so you add its GitHub repo as
+a marketplace first. At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install tokenbar --marketplace LittlePlanetoid/tokenbar
+/plugin marketplace add https://github.com/LittlePlanetoid/tokenbar
+/plugin install tokenbar@tokenbar
 ```
 
-Answer `y` to add the marketplace, then pick a scope (user is first).
+Then pick a scope (user is first).
 
 From a shell:
 
 ```
-claude plugin install tokenbar --marketplace LittlePlanetoid/tokenbar
+claude plugin marketplace add https://github.com/LittlePlanetoid/tokenbar
+claude plugin install tokenbar@tokenbar
 ```
 
 ## Limits
