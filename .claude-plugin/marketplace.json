@@ -1,0 +1,6 @@
+{
+  "name": "tokenbar",
+  "description": "tokenbar: a context and rate-limit bar in the status line for Claude Code",
+  "owner": { "name": "LittlePlanetoid" },
+  "plugins": [{ "name": "tokenbar", "source": "./" }]
+}

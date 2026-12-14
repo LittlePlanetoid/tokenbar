@@ -1,0 +1,11 @@
+{
+  "name": "tokenbar",
+  "version": "0.1.0",
+  "description": "In the status line: a context bar, the tokens in the context and the 5-hour window's use and reset, before your own status line.",
+  "author": {
+    "name": "LittlePlanetoid"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/LittlePlanetoid/tokenbar",
+  "types": "./types/index.d.ts"
+}
