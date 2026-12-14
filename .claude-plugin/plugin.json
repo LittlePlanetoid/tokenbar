@@ -1,6 +1,6 @@
 {
   "name": "tokenbar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In the status line: a context bar, the tokens in the context and the 5-hour window's use and reset, before your own status line.",
   "author": {
     "name": "LittlePlanetoid"
