@@ -34,6 +34,13 @@ With no command, or one that prints nothing, the bar stands alone. Claude Code
 draws the row as it draws your command's output: dim, your colors kept, each
 line cut at the edge of the terminal.
 
+## Log
+
+Where a `/logs` folder exists (AI_env provides one), tokenbar appends to
+`/logs/tokenbar.log` one line per session start, per caught error and per change
+of the bar's numbers: context %, tokens, 5h % and reset minutes, never prompts,
+messages or session ids. Without the folder nothing is written.
+
 ## Install
 
 tokenbar is not in the official plugin directory, so you add its GitHub repo as

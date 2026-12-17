@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { Register } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
 const measured = atom({ plugin: 'tokenbar', key: 'measured' } as const, 0)
 
@@ -20,10 +20,22 @@ const context = (percent: number) => {
   return `\x1b[38;5;208m${'▓'.repeat(n)}\x1b[0;2m${'░'.repeat(10 - n)}\x1b[0m ${Math.floor(p)}%`
 }
 
+// one line per event in AI_env's live /logs folder; a missing or read-only /logs drops the line quietly
+const LOG = '/logs/tokenbar.log'
+let logged = Promise.resolve()
+function log($: EngineInterface, level: 'INFO' | 'ERROR', event: string, detail = '') {
+  const line = [new Date().toISOString().replace(/\.\d+Z$/, 'Z'), level, event, detail.replace(/[\r\n]/g, ' ')].filter(Boolean).join(' ')
+  logged = logged.then(() => $.process.run(['sh', '-c', 'printf "%s\\n" "$1" >> "$2"', 'sh', line, LOG], { timeoutMs: 2000 })).then(() => {}, () => {})
+}
+// the numbers last logged: a repaint logs only when they change, never a process per repaint
+// shortcut: a reload empties this, so the same numbers log once more; keep it in an atom if that matters
+let lastBar: string | undefined
+
 export const register: Register = on => {
   // a repaint reuses the last answer: tick once a minute so the reset countdown moves while idle
   on('session.start', ($, e, next) => {
-    $.clock.every(60_000, () => void update($, measured, n => n + 1).catch(() => {}))
+    log($, 'INFO', 'session.start')
+    $.clock.every(60_000, () => void update($, measured, n => n + 1).catch(() => log($, 'ERROR', 'tick', 'failed')))
     return next(e)
   })
 
@@ -31,13 +43,20 @@ export const register: Register = on => {
   on('session.measure', async ($, e, next) => {
     await update($, measured, n => n + 1)
     return next(e)
-  }).catch(($, e, next) => next(e)) // a failed state write never blocks the measurement
+  }).catch(($, e, next) => { log($, 'ERROR', 'session.measure', next.error.kind); return next(e) }) // a failed state write never blocks the measurement
 
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
     await read($, measured)
-    const { context: c, rateLimits } = await $.session.usage()
+    const { context: c, rateLimits } = await $.session.usage().catch(err => { log($, 'ERROR', 'session.usage', 'failed'); throw err })
     const five = rateLimits.find(r => r.kind === 'five_hour')
     const resetsIn = five?.resetsAt ? (Date.parse(five.resetsAt) - (await $.clock.now())) / 1000 : undefined
+    const numbers = [
+      c.percent !== undefined ? `context ${Math.floor(Math.min(100, Math.max(0, c.percent)))}%` : '',
+      c.tokens !== undefined ? `tokens ${c.tokens}` : '',
+      five ? `5h ${Math.round(five.percentUsed)}%` : '',
+      Number.isFinite(resetsIn) ? `reset ${Math.floor(Math.max(0, resetsIn as number) / 60)}m` : '',
+    ].filter(Boolean).join(' ')
+    if (numbers !== lastBar) log($, 'INFO', 'bar', (lastBar = numbers))
     const bar = [
       c.percent !== undefined ? context(c.percent) : '',
       c.tokens !== undefined ? `${tokens(c.tokens)} tok` : '',
