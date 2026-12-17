@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### 🚀 Features
+
+- A run log in `/logs/tokenbar.log`: one line at session start and one each
+  time the bar's numbers change, plus errors; numbers only, and nothing is
+  written when `/logs` is missing (#9)
+
 ## [0.1.1] - 2026-12-14
 
 ### 📚 Documentation
