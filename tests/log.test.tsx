@@ -15,10 +15,10 @@ const setup = (on: Parameters<TestBody>[1], $: Parameters<TestBody>[0], fail?: '
   on('session.usage', () => ({ value: usage }))
   on('process.run', (_, e) => {
     if (fail === 'throw') throw new Error('EROFS')
-    if (fail) return { value: { exitCode: 1, stdout: '', stderr: 'sh: /logs/tokenbar.log: No such file or directory' } }
+    if (fail) return { value: { exitCode: 1, stdout: '', stderr: 'sh: /logs/tokenbar.log: No such file or directory', isStdoutTruncated: false, isStderrTruncated: false } }
     expect(e.argv.at(-1)).toBe('/logs/tokenbar.log')
     lines.push(e.argv.at(-2)!)
-    return { value: { exitCode: 0, stdout: '', stderr: '' } }
+    return { value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
   })
   let text: string | null = null
   on('ui.render', ($, e, next) => { text = (e.props as typeof PROPS).text; return next(e) })
