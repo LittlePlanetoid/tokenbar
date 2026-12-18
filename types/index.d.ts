@@ -1,4 +1,4 @@
-// counts the engine's measurements, so the status line redraws on each
+/** Counts the engine's measurements, so the status line redraws on each. */
 export type Measured = number
 
 declare module 'claude-code' {
