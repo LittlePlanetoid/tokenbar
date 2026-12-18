@@ -31,6 +31,7 @@ function log($: EngineInterface, level: 'INFO' | 'ERROR', event: string, detail 
 // shortcut: a reload empties this, so the same numbers log once more; keep it in an atom if that matters
 let lastBar: string | undefined
 
+/** Draws the bar in the status line: the context window's fill, its tokens, and the 5-hour window's use with a countdown to its reset. */
 export const register: Register = on => {
   // a repaint reuses the last answer: tick once a minute so the reset countdown moves while idle
   on('session.start', ($, e, next) => {

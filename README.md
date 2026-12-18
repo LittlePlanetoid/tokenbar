@@ -74,6 +74,9 @@ claude plugin validate .
 claude plugin test .
 ```
 
+Technical documentation: `npx -p typescript@5.7.3 -p typedoc@0.27.9 typedoc` builds it from the
+code's doc comments into `docs/api/` (open `docs/api/index.html`); CI builds it on every PR.
+
 ## License
 
 MIT
