@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### 🐛 Bug Fixes
+
+- The log test's mocked `process.run` result now has every field its type
+  needs, so `claude plugin validate --strict .` passes again (#15)
+
 ### 📚 Documentation
 
 - Technical documentation built with TypeDoc from the code's doc comments
